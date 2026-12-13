@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 80" role="img" aria-label="A palm-frond divider around the Svetozar diamond">
+  <title>Palm divider</title>
+  <defs>
+    <linearGradient id="holo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3df2ff"/><stop offset=".38" stop-color="#8040ff"/><stop offset=".72" stop-color="#ff4fc0"/><stop offset="1" stop-color="#ffb347"/></linearGradient>
+    <linearGradient id="holo2" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#3df2ff"/><stop offset=".38" stop-color="#8040ff"/><stop offset=".72" stop-color="#ff4fc0"/><stop offset="1" stop-color="#ffb347"/></linearGradient>
+    <filter id="neon" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <g id="frond">
+      <path d="M0,0 C52,-26 126,-30 190,-6 C126,3 58,9 0,7 Z"/>
+    </g>
+  </defs>
+  <g transform="translate(20 62)" fill="url(#holo)" opacity=".8">
+    <use href="#frond"/>
+    <use href="#frond" transform="rotate(-28)"/>
+    <use href="#frond" transform="rotate(-56) scale(.92)"/>
+  </g>
+  <g transform="translate(1180 62) scale(-1 1)" fill="url(#holo2)" opacity=".8">
+    <use href="#frond"/>
+    <use href="#frond" transform="rotate(-28)"/>
+    <use href="#frond" transform="rotate(-56) scale(.92)"/>
+  </g>
+  <line x1="230" y1="40" x2="512" y2="40" stroke="url(#holo)" stroke-opacity=".45" stroke-width="2"/>
+  <line x1="688" y1="40" x2="970" y2="40" stroke="url(#holo2)" stroke-opacity=".45" stroke-width="2"/>
+  <g transform="translate(600 40) scale(.2)" filter="url(#neon)">
+    <path d="M-96,-124 L96,-124 L152,-30 L0,186 L-152,-30 Z" fill="url(#holo)" stroke="#0d0810" stroke-width="5"/>
+    <g stroke="#0d0810" stroke-opacity=".5" stroke-width="4" fill="none">
+      <path d="M-96,-124 L-56,-62 L56,-62 L96,-124"/><path d="M-152,-30 L152,-30"/><path d="M-152,-30 L0,186 M152,-30 L0,186"/>
+    </g>
+  </g>
+</svg>

@@ -13,6 +13,16 @@
 
 ---
 
+<div align="center">
+  <a href="https://svetozar-skalper-corporation.io">
+    <img src="assets/media/hero-island.svg" alt="Svetozar Skalper Corporation: neon ostrvo, hologramski dijamant i wordmark" width="100%">
+  </a>
+  <br><br>
+  <a href="https://svetozar-skalper-corporation.io">
+    <img src="assets/media/enter.svg" alt="Uđi u klub" width="300">
+  </a>
+</div>
+
 ## Укратко
 
 **Информер је четрнаест година био гласна, жута и напредњачка цев за пропаганду СНС-а.**
@@ -82,6 +92,13 @@
 Њихове карактере и анимације делимо са клупског сајта. Ако нешто шкрипи — то је Грин.
 Ако ради — то је Чаробњак.
 
+<div align="center">
+  <img src="assets/media/street-cam.gif" alt="Ноћна камера: руковање, редовни гости, блокчејн, модели, црвени тим и дијамант" width="100%">
+  <sub>📹 Ноћна камера, синоћ. Сваки кадар је нацртан кодом.</sub>
+</div>
+
+<img src="assets/media/palm-divider.svg" alt="" width="100%">
+
 ## О клубу
 
 **Светозар Скалпер Корпорација** је Sci-Fi VIP члан клуба, станица између лифта
@@ -93,6 +110,8 @@
 и види колико је заправо било горе.
 
 <div align="center">
+  <img src="assets/media/diamond-crest.svg" alt="Светозар Скалпер дијамант" width="180">
+  <br><br>
 
 **Светозар Скалпер Корпорација**
 

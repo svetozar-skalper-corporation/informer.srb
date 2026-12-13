@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Svetozar Skalper diamond crest">
+  <title>Svetozar Skalper — diamond crest</title>
+  <defs>
+    <linearGradient id="holo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3df2ff"/>
+      <stop offset=".38" stop-color="#8040ff"/>
+      <stop offset=".72" stop-color="#ff4fc0"/>
+      <stop offset="1" stop-color="#ffb347"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe9a8"/>
+      <stop offset=".5" stop-color="#ffb347"/>
+      <stop offset="1" stop-color="#b5771f"/>
+    </linearGradient>
+    <radialGradient id="halo" cx=".5" cy=".46" r=".55">
+      <stop offset="0" stop-color="#8040ff" stop-opacity=".55"/>
+      <stop offset=".5" stop-color="#3df2ff" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#8040ff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="neon" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect x="8" y="8" width="584" height="584" rx="44" fill="#0d0810"/>
+  <rect x="8" y="8" width="584" height="584" rx="44" fill="none" stroke="url(#holo)" stroke-opacity=".5" stroke-width="2"/>
+  <rect x="22" y="22" width="556" height="556" rx="34" fill="none" stroke="url(#holo)" stroke-opacity=".18"/>
+
+  <ellipse cx="300" cy="300" rx="250" ry="250" fill="url(#halo)"/>
+
+  <!-- gold chain around the crest -->
+  <ellipse cx="300" cy="300" rx="224" ry="248" fill="none" stroke="url(#gold)" stroke-width="9"
+           stroke-dasharray="1.5 15" stroke-linecap="round" opacity=".95"/>
+  <ellipse cx="300" cy="300" rx="224" ry="248" fill="none" stroke="#fff6d8" stroke-width="2"
+           stroke-dasharray="1.5 15" stroke-linecap="round" opacity=".6"/>
+
+  <!-- the diamond -->
+  <g transform="translate(300 300) scale(1.02)" filter="url(#neon)">
+    <path d="M-96,-124 L96,-124 L152,-30 L0,186 L-152,-30 Z" fill="url(#holo)" stroke="#0d0810" stroke-width="3"/>
+    <g stroke="#0d0810" stroke-opacity=".55" stroke-width="2" fill="none">
+      <path d="M-96,-124 L-56,-62 L56,-62 L96,-124"/>
+      <path d="M-152,-30 L152,-30"/>
+      <path d="M-56,-62 L0,-30 L56,-62"/>
+      <path d="M-152,-30 L0,186 M152,-30 L0,186 M0,-30 L0,186"/>
+      <path d="M-96,-124 L-152,-30 M96,-124 L152,-30"/>
+    </g>
+    <g fill="#ffffff" opacity=".18">
+      <path d="M-96,-124 L-56,-62 L-152,-30 Z"/>
+      <path d="M56,-62 L96,-124 L152,-30 Z"/>
+      <path d="M-56,-62 L0,-30 L0,186 L-152,-30 Z" opacity=".45"/>
+      <path d="M56,-62 L0,-30 L0,186 L152,-30 Z" opacity=".18"/>
+    </g>
+    <path d="M-56,-62 L56,-62 L0,-30 Z" fill="#ffffff" opacity=".3"/>
+  </g>
+
+  <!-- sparkles -->
+  <g fill="#e7f6ff">
+    <path d="M120 150 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3 Z" opacity=".8"/>
+    <path d="M486 168 l2.4 7 7 2.4 -7 2.4 -2.4 7 -2.4 -7 -7 -2.4 7 -2.4 Z" opacity=".7"/>
+    <path d="M468 452 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2 Z" opacity=".6"/>
+  </g>
+</svg>
