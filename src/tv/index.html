@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="sr-Latn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Informer TV — remiks · информер.срб</title>
+    <meta
+      name="description"
+      content="Isti strim. Naša lica, naš zvuk. Uključi efekat ako želiš."
+    />
+    <meta name="color-scheme" content="dark" />
+    <meta name="source" content="informer.rs" />
+    <link rel="icon" href="/assets/design/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content="Informer TV — remiks" />
+    <meta
+      property="og:description"
+      content="Isti strim. Naša lica, naš zvuk."
+    />
+    <meta property="og:type" content="website" />
+    <style>
+      :root {
+        --red: #e6272a;
+        --ink: #0b0b0b;
+        --paper: #f3efe9;
+        --muted: #8f8880;
+        --line: #2a2a2a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        font-size: 16px;
+      }
+      body {
+        margin: 0;
+        background: var(--ink);
+        color: #fff;
+        font-family: "Helvetica Neue", Arial, sans-serif;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      .container {
+        width: min(100% - 24px, 1400px);
+        margin-inline: auto;
+      }
+      .skip {
+        position: absolute;
+        left: -999px;
+        top: 0;
+        background: #fff;
+        color: #000;
+        padding: 10px;
+        z-index: 50;
+      }
+      .skip:focus {
+        left: 8px;
+        top: 8px;
+      }
+
+      header {
+        border-bottom: 1px solid #ffffff14;
+        background: #0b0b0bf2;
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        backdrop-filter: blur(8px);
+      }
+      .head {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 10px 0;
+      }
+      .logo {
+        width: 145px;
+        flex: 0 0 auto;
+      }
+      .logo img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .brand {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.05;
+      }
+      .brand b {
+        font-size: 15px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+      .brand span {
+        font-size: 10px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+      }
+      .live-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--red);
+        box-shadow: 0 0 0 4px #e6272a22;
+        animation: pulse 1.6s infinite;
+      }
+      @keyframes pulse {
+        50% {
+          opacity: 0.35;
+        }
+      }
+      .head-actions {
+        margin-left: auto;
+        display: flex;
+        gap: 7px;
+        align-items: center;
+      }
+      .icon-btn {
+        background: #171717;
+        border: 1px solid #333;
+        color: #fff;
+        min-height: 36px;
+        padding: 0 11px;
+        font-size: 12px;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        border-radius: 3px;
+      }
+      .icon-btn:hover {
+        border-color: var(--red);
+      }
+      .icon-btn.on {
+        background: var(--red);
+        border-color: var(--red);
+      }
+      .icon-btn:focus-visible,
+      .mode:focus-visible,
+      .sound-big:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 2px;
+      }
+
+      main {
+        padding-bottom: 40px;
+      }
+      .stage-wrap {
+        position: relative;
+        background: #000;
+      }
+      .stage {
+        position: relative;
+        aspect-ratio: 16/9;
+        background: #000;
+        overflow: hidden;
+      }
+      video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0.001;
+      }
+      canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .stage-note {
+        position: absolute;
+        left: 12px;
+        top: 12px;
+        z-index: 5;
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .pill {
+        background: #000b;
+        border: 1px solid #ffffff2b;
+        padding: 4px 8px;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        border-radius: 99px;
+      }
+      .pill.live {
+        color: #fff;
+        border-color: #e6272a;
+      }
+      .pill.live::before {
+        content: "";
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        background: var(--red);
+        border-radius: 50%;
+        margin-right: 5px;
+        animation: pulse 1.6s infinite;
+      }
+      .sound-hint {
+        position: absolute;
+        left: 14px;
+        bottom: 14px;
+        z-index: 6;
+        padding: 5px 9px;
+        background: #000a;
+        color: #ddd;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        pointer-events: none;
+        border-radius: 2px;
+      }
+      .sound-hint[hidden] {
+        display: none;
+      }
+      .sound-veil {
+        position: absolute;
+        inset: 0;
+        z-index: 6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        background: radial-gradient(
+          circle at center,
+          #0007,
+          #0002 60%,
+          transparent
+        );
+      }
+      .sound-veil span {
+        background: #000c;
+        border: 1px solid #ffffff40;
+        padding: 12px 20px;
+        font-size: 14px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        border-radius: 4px;
+      }
+      .sound-veil[hidden] {
+        display: none;
+      }
+      .brand-bug {
+        position: absolute;
+        right: 16px;
+        top: 40%;
+        z-index: 5;
+        width: max-content;
+        opacity: 0;
+        transform: translate(18px, -8px) rotate(4deg) scale(0.9);
+        transition:
+          opacity 0.4s ease,
+          transform 0.55s cubic-bezier(0.2, 0.9, 0.2, 1.2);
+        pointer-events: none;
+        filter: drop-shadow(0 3px 12px #000b);
+      }
+      .brand-bug img {
+        width: auto;
+        height: auto;
+        max-width: 132px;
+        max-height: 156px;
+        display: block;
+      }
+      .brand-bug.on {
+        opacity: 0.94;
+        transform: none;
+        animation: brand-wobble 1.4s ease-in-out infinite;
+      }
+      @keyframes brand-wobble {
+        0%,
+        100% {
+          transform: rotate(-2deg);
+        }
+        50% {
+          transform: rotate(2deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .brand-bug {
+          transition: opacity 0.2s;
+          transform: none;
+        }
+      }
+      .corp-logo {
+        position: absolute;
+        right: 14px;
+        bottom: 12px;
+        z-index: 5;
+        width: 210px;
+        height: auto;
+        opacity: 0.92;
+        pointer-events: none;
+        filter: drop-shadow(0 2px 8px #000c);
+      }
+      .animal {
+        position: absolute;
+        left: 14px;
+        bottom: 14px;
+        z-index: 6;
+        padding: 7px 11px;
+        background: #000c;
+        border-left: 3px solid var(--red);
+        font-size: 14px;
+        letter-spacing: 0.03em;
+        opacity: 0;
+        transform: translateY(6px);
+        transition: 0.18s ease;
+        pointer-events: none;
+      }
+      .animal.on {
+        opacity: 1;
+        transform: none;
+      }
+      @media (max-width: 700px) {
+        .corp-logo {
+          width: 128px;
+          opacity: 0.85;
+        }
+      }
+      .sound-big {
+        position: absolute;
+        inset: 0;
+        z-index: 7;
+        margin: auto;
+        width: max-content;
+        height: max-content;
+        background: #000c;
+        border: 1px solid #ffffff3d;
+        color: #fff;
+        padding: 14px 22px;
+        font-size: 14px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .sound-big:hover {
+        background: var(--red);
+        border-color: var(--red);
+      }
+      .sound-big[hidden] {
+        display: none;
+      }
+
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        padding: 14px 0 10px;
+        border-bottom: 1px solid #ffffff14;
+      }
+      .modes {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .modes-label {
+        font-size: 10px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.13em;
+        margin-right: 4px;
+        align-self: center;
+      }
+      .mode {
+        background: #141414;
+        border: 1px solid #333;
+        color: #dcd6cf;
+        padding: 7px 11px;
+        font-size: 12px;
+        border-radius: 3px;
+      }
+      .mode:hover {
+        border-color: #777;
+        color: #fff;
+      }
+      .mode.on {
+        background: #fff;
+        color: #111;
+        border-color: #fff;
+        font-weight: 700;
+      }
+      .spacer {
+        flex: 1;
+      }
+      .status {
+        font-size: 11px;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+      .status.err {
+        color: var(--red);
+      }
+
+      .schedule {
+        padding: 10px 0 0;
+      }
+      .schedule h2 {
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--muted);
+        margin: 0 0 10px;
+        font-weight: 600;
+      }
+      .rail {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(220px, 260px);
+        gap: 10px;
+        overflow-x: auto;
+        padding-bottom: 8px;
+        scrollbar-width: thin;
+      }
+      .card {
+        background: #141414;
+        border-bottom: 2px solid var(--red);
+        display: flex;
+        flex-direction: column;
+        min-height: 100%;
+      }
+      .card img {
+        width: 100%;
+        aspect-ratio: 16/10;
+        object-fit: cover;
+      }
+      .card .body {
+        padding: 9px 10px 11px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        flex: 1;
+      }
+      .card h3 {
+        font-size: 14px;
+        line-height: 1.25;
+        margin: 0;
+        font-weight: 700;
+      }
+      .card:hover h3 {
+        color: #ffd9da;
+      }
+      .card .cat {
+        font-size: 9px;
+        color: var(--red);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-weight: 700;
+      }
+      .card time {
+        margin-top: auto;
+        font-size: 10px;
+        color: var(--muted);
+      }
+      .disclaimer {
+        font-size: 11px;
+        color: #777;
+        line-height: 1.5;
+        padding: 24px 0 0;
+        max-width: 80ch;
+      }
+      .disclaimer a {
+        color: #bbb;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+      body.hide-ui .controls,
+      body.hide-ui .schedule,
+      body.hide-ui .disclaimer {
+        display: none;
+      }
+      body.hide-ui .stage-note {
+        opacity: 0;
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .live-dot,
+        .pill.live::before {
+          animation: none;
+        }
+      }
+      @media (max-width: 700px) {
+        .logo {
+          width: 110px;
+        }
+        .brand {
+          display: none;
+        }
+        .modes-label {
+          width: 100%;
+          margin: 0;
+        }
+        .mode {
+          padding: 8px 9px;
+          font-size: 11px;
+        }
+        .status {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Preskoči na sadržaj</a>
+    <header>
+      <div class="container head">
+        <a class="logo" href="/" aria-label="информер.срб"
+          ><img src="/assets/design/logo.png" alt="Informer"
+        /></a>
+        <div class="brand">
+          <b>Informer TV</b><span>remiks · информер.срб</span>
+        </div>
+        <div class="head-actions">
+          <button
+            class="icon-btn"
+            id="sound"
+            type="button"
+            aria-pressed="false"
+          >
+            🔇 zvuk
+          </button>
+          <button
+            class="icon-btn on"
+            id="animals"
+            type="button"
+            aria-pressed="true"
+          >
+            🐴 životinje
+          </button>
+          <button class="icon-btn" id="hide" type="button" aria-pressed="false">
+            sakrij
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="stage-wrap">
+        <div class="stage" id="stage">
+          <video
+            id="player"
+            autoplay
+            playsinline
+            preload="none"
+            crossorigin="anonymous"
+            poster="/assets/design/tv-poster.png"
+            data-src="/stream/playlist.m3u8"
+          ></video>
+          <canvas id="view"></canvas>
+          <div class="stage-note">
+            <span class="pill live">uživo</span>
+            <span class="pill">bez reklama</span>
+          </div>
+          <div class="sound-veil" id="sound-veil">
+            <span>🔊 klikni bilo gde za zvuk</span>
+          </div>
+          <div class="brand-bug" id="brand-bug" aria-hidden="true">
+            <img id="brand-img" src="/assets/design/skalper-mark.png" alt="" />
+          </div>
+          <div class="animal" id="animal" aria-live="polite"></div>
+          <img
+            class="corp-logo"
+            src="/assets/design/skalper-mark.png"
+            alt="Svetozar Skalper Corporation"
+          />
+        </div>
+      </div>
+
+      <div class="container controls">
+        <div class="modes" role="group" aria-label="Efekat lica">
+          <span class="modes-label">efekat</span>
+          <button
+            class="mode on"
+            type="button"
+            data-mode="none"
+            aria-pressed="true"
+          >
+            bez efekata
+          </button>
+          <button
+            class="mode"
+            type="button"
+            data-mode="crtac"
+            aria-pressed="false"
+          >
+            crtać
+          </button>
+          <button
+            class="mode"
+            type="button"
+            data-mode="zaba"
+            aria-pressed="false"
+          >
+            žaba
+          </button>
+          <button
+            class="mode"
+            type="button"
+            data-mode="krompir"
+            aria-pressed="false"
+          >
+            krompir
+          </button>
+          <button
+            class="mode"
+            type="button"
+            data-mode="van"
+            aria-pressed="false"
+          >
+            vanzemaljac
+          </button>
+        </div>
+        <div class="spacer"></div>
+        <p class="status" id="status">priprema…</p>
+      </div>
+
+      <section class="container schedule" id="schedule" hidden>
+        <h2>Sa Informer TV</h2>
+        <div class="rail"><!--SCHEDULE--></div>
+      </section>
+
+      <div class="container">
+        <p class="disclaimer">
+          Nezvanični remiks. Strim: Informer TV. Efekti i zvukovi se izvode u
+          tvom pregledaču, ništa se ne šalje sa uređaja.
+          <a
+            href="https://informer.rs/tv/live-tv"
+            target="_blank"
+            rel="noopener"
+            >izvorni strim ↗</a
+          >.
+        </p>
+      </div>
+    </main>
+    <script type="module" src="/engine.js"></script>
+  </body>
+</html>

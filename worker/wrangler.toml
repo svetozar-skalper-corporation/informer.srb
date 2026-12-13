@@ -1,0 +1,6 @@
+name = "informer-stream-proxy"
+main = "stream-proxy.js"
+compatibility_date = "2026-12-01"
+
+# Route is added after the custom domain is live:
+# routes = [{ pattern = "информер.срб/stream/*", zone_name = "информер.срб" }]

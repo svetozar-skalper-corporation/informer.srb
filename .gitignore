@@ -1,0 +1,13 @@
+node_modules/
+public/
+.next/
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+data/cache/*.tmp
+models/**/*.onnx.part
+coverage/
+playwright-report/
+test-results/

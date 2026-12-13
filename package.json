@@ -1,0 +1,26 @@
+{
+  "name": "informer-srb",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm run build && tsx scripts/dev.ts",
+    "build": "tsx scripts/build.ts",
+    "preview": "npx serve public",
+    "typecheck": "tsc --noEmit",
+    "worker:dev": "npx wrangler dev -c worker/wrangler.toml",
+    "worker:deploy": "npx wrangler deploy -c worker/wrangler.toml"
+  },
+  "dependencies": {
+    "hls.js": "^1.6.15",
+    "linkedom": "^0.18.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
