@@ -329,7 +329,6 @@ let audioCtx = null;
 const buffers = {};
 let nextAnimal = 0;
 const soundBtn = document.querySelector("#sound");
-const soundVeil = document.querySelector("#sound-veil");
 const animalsBtn = document.querySelector("#animals");
 
 animalsBtn.classList.toggle("on", animalOn);
@@ -342,42 +341,75 @@ animalsBtn.addEventListener("click", () => {
 });
 
 function paintSound() {
-  video.muted = !soundOn;
-  soundBtn.classList.toggle("on", soundOn);
-  soundBtn.setAttribute("aria-pressed", String(soundOn));
-  soundBtn.textContent = soundOn ? "🔊 zvuk" : "🔇 zvuk";
-  soundVeil.hidden = !(soundOn && video.muted);
+  const audible = soundOn && !video.muted;
+  soundBtn.classList.toggle("on", audible);
+  soundBtn.setAttribute("aria-pressed", String(audible));
+  soundBtn.textContent = audible ? "🔊 zvuk" : "🔇 zvuk";
+}
+
+function initAudio() {
+  if (audioCtx) return;
+  audioCtx = new AudioContext();
+  Promise.all(
+    Object.keys(animalNames).map(async (name) => {
+      const response = await fetch(`./sounds/${name}.m4a`);
+      buffers[name] = await audioCtx.decodeAudioData(
+        await response.arrayBuffer(),
+      );
+    }),
+  ).then(() => {
+    nextAnimal = performance.now() + 1200;
+  });
+}
+
+// Browsers only allow audio after a real user gesture (tap, click, key).
+// These are the events that count as one; listen until unmuting succeeds.
+const gestureEvents = ["pointerup", "touchend", "click", "keydown"];
+function onGesture() {
+  unlockSound();
+}
+function listenForGesture() {
+  for (const type of gestureEvents) {
+    document.addEventListener(type, onGesture, { capture: true });
+  }
+}
+function stopListening() {
+  for (const type of gestureEvents) {
+    document.removeEventListener(type, onGesture, { capture: true });
+  }
 }
 
 async function unlockSound() {
-  if (!audioCtx) {
-    audioCtx = new AudioContext();
-    Promise.all(
-      Object.keys(animalNames).map(async (name) => {
-        const response = await fetch(`./sounds/${name}.m4a`);
-        buffers[name] = await audioCtx.decodeAudioData(
-          await response.arrayBuffer(),
-        );
-      }),
-    ).then(() => {
-      nextAnimal = performance.now() + 1200;
-    });
+  if (!soundOn) return false;
+  initAudio();
+  audioCtx.resume().catch(() => {});
+  if (!video.muted && !video.paused) {
+    stopListening();
+    paintSound();
+    return true;
   }
-  await audioCtx.resume();
-  soundOn = true;
   video.muted = false;
+  try {
+    await video.play();
+  } catch {
+    video.muted = true;
+    video.play().catch(() => {});
+    paintSound();
+    return false;
+  }
+  stopListening();
   paintSound();
-  video.play().catch(() => {});
-  localStorage.setItem("informer-sound", "1");
+  return true;
 }
 
-soundBtn.addEventListener("click", async () => {
-  if (soundOn) {
+soundBtn.addEventListener("click", () => {
+  if (soundOn && !video.muted) {
     soundOn = false;
+    video.muted = true;
     paintSound();
-    localStorage.setItem("informer-sound", "0");
   } else {
-    await unlockSound();
+    soundOn = true;
+    unlockSound();
   }
 });
 
@@ -403,7 +435,7 @@ function playAnimal(name) {
 
 function maybeAnimal() {
   const now = performance.now();
-  if (!animalOn || !audioCtx || now < nextAnimal) return;
+  if (!animalOn || !soundOn || !audioCtx || now < nextAnimal) return;
   const roll = Math.random();
   const name =
     roll < 0.25
@@ -1002,15 +1034,22 @@ async function main() {
     hideBtn.setAttribute("aria-pressed", String(hidden));
   });
 
+  // Try with sound first; if the browser refuses, play muted and switch
+  // sound on at the first gesture anywhere. No overlay either way.
+  video.muted = false;
   paintSound();
-  video.play().catch(() => {
-    // Unmuted autoplay refused: fall back to muted so the stream still plays.
-    video.muted = true;
-    video.play().catch(() => {});
-    soundVeil.hidden = false;
-  });
-  document.addEventListener("pointerdown", () => unlockSound(), { once: true });
-  document.addEventListener("keydown", () => unlockSound(), { once: true });
+  listenForGesture();
+  video
+    .play()
+    .then(() => {
+      initAudio();
+      if (audioCtx.state === "running") stopListening();
+    })
+    .catch(() => {
+      video.muted = true;
+      paintSound();
+      video.play().catch(() => {});
+    });
 
   const modeKeys = Object.keys(presets);
   addEventListener("keydown", (event) => {

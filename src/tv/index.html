@@ -326,34 +326,6 @@
       .sound-hint[hidden] {
         display: none;
       }
-      .sound-veil {
-        position: absolute;
-        inset: 0;
-        z-index: 6;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        pointer-events: none;
-        background: radial-gradient(
-          circle at center,
-          #0007,
-          #0002 60%,
-          transparent
-        );
-      }
-      .sound-veil span {
-        background: #000c;
-        border: 1px solid #ffffff40;
-        padding: 12px 20px;
-        font-size: 14px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.07em;
-        border-radius: 4px;
-      }
-      .sound-veil[hidden] {
-        display: none;
-      }
       .brand-top {
         position: absolute;
         left: 50%;
@@ -672,21 +644,7 @@
         .stage-note .pill:last-child {
           display: none;
         }
-        .sound-veil span {
-          font-size: 11px;
-          padding: 9px 12px;
-        }
-        .animal {
-          left: 8px;
-          bottom: 8px;
-          font-size: 12px;
-        }
-        .brand-bug img {
-          max-width: 62px;
-          max-height: 82px;
-        }
-      }
-      .sound-big {
+        .sound-big {
         position: absolute;
         inset: 0;
         z-index: 7;
@@ -951,9 +909,6 @@
           <div class="stage-note">
             <span class="pill live">uživo</span>
             <span class="pill">bez reklama</span>
-          </div>
-          <div class="sound-veil" id="sound-veil">
-            <span>🔊 klikni bilo gde za zvuk</span>
           </div>
           <div class="brand-bug" id="brand-bug" aria-hidden="true">
             <img id="brand-img" src="/assets/design/skalper-mark.png" alt="" />
