@@ -1,10 +1,6 @@
 #!/usr/bin/env tsx
 import { copyFile, cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { parseTv } from "../src/ingest/parse.js";
-import { escapeHtml } from "../src/model/helpers.js";
-
-const TV_FIXTURE = "fixtures/raw/tv-2026-12-13.html";
 const OUT = "public";
 
 await rm(OUT, { recursive: true, force: true });
@@ -14,24 +10,9 @@ await mkdir(path.join(OUT, "assets/design"), { recursive: true });
 await mkdir(path.join(OUT, "tv"), { recursive: true });
 
 const now = new Date();
-const tv = parseTv(await readFile(TV_FIXTURE, "utf8"), now);
-
-const items = tv.sections.flatMap((section) => section.items).slice(0, 12);
-const schedule = items
-  .map((item) => {
-    return `<article class="card">
-      <div class="body">
-        <span class="cat">TV</span>
-        <h3><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener">${escapeHtml(item.title)}</a></h3>
-        ${item.publishedAt ? `<time>${escapeHtml(item.publishedAt)}</time>` : ""}
-      </div>
-    </article>`;
-  })
-  .join("\n");
 
 const template = await readFile("src/tv/index.html", "utf8");
-const html = template.replace("<!--SCHEDULE-->", schedule);
-await writeFile(path.join(OUT, "index.html"), html);
+await writeFile(path.join(OUT, "index.html"), template);
 
 await cp("src/tv/sounds", path.join(OUT, "sounds"), { recursive: true });
 await cp("src/design", path.join(OUT, "assets/design"), { recursive: true });
@@ -61,9 +42,7 @@ await writeFile(
     {
       ok: true,
       builtAt: now.toISOString(),
-      fixture: TV_FIXTURE,
-      stream: tv.streamUrl ?? null,
-      scheduleItems: items.length,
+      stream: "/stream/playlist.m3u8",
     },
     null,
     2,
@@ -71,7 +50,10 @@ await writeFile(
 );
 
 const built = await readFile(path.join(OUT, "index.html"), "utf8");
-if (!built.includes("Informer TV") || !built.includes("/engine.js")) {
+if (
+  !built.includes("/engine.js") ||
+  /class="schedule"|Sa Informer TV|news-item/.test(built)
+) {
   throw new Error("build smoke test failed");
 }
 

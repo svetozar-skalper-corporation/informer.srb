@@ -181,22 +181,85 @@
         position: relative;
         background: #000;
       }
-      .stage:fullscreen {
+      .stage.is-fs {
         width: 100vw;
         height: 100vh;
+        height: 100dvh;
         aspect-ratio: auto;
+        background: #000;
       }
-      .stage:fullscreen canvas,
-      .stage:fullscreen video {
-        width: 100%;
-        height: 100%;
+      .stage.pseudo-fs {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
       }
-      #fs {
-        font-size: 17px;
-        line-height: 1;
+      .stage.is-fs video,
+      .stage.is-fs canvas {
+        inset: 0;
+        margin: auto;
+        width: min(100vw, 177.78vh);
+        height: min(100vh, 56.25vw);
+        width: min(100vw, calc(100dvh * 16 / 9));
+        height: min(100dvh, calc(100vw * 9 / 16));
+      }
+      html.fs-lock,
+      html.fs-lock body {
+        overflow: hidden;
+      }
+      .fs-btn {
+        position: absolute;
+        right: 10px;
+        bottom: 10px;
+        z-index: 12;
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        padding: 0;
+        border: 1px solid #ffffff2e;
+        border-radius: 8px;
+        background: #000000a8;
+        color: #fff;
+        cursor: pointer;
+        pointer-events: auto;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+        transition:
+          background 0.15s,
+          transform 0.15s;
+      }
+      .fs-btn:focus-visible {
+        border-color: var(--red);
+        outline: none;
+      }
+      @media (hover: hover) {
+        .fs-btn:hover {
+          background: var(--red);
+          border-color: var(--red);
+          transform: scale(1.06);
+        }
+      }
+      .fs-btn svg {
+        width: 24px;
+        height: 24px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2.4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .fs-btn .fs-out,
+      .stage.is-fs .fs-btn .fs-in {
+        display: none;
+      }
+      .stage.is-fs .fs-btn .fs-out {
+        display: block;
       }
       .stage {
         position: relative;
+        width: min(100%, calc((100vh - 112px) * 16 / 9));
+        width: min(100%, calc((100dvh - 112px) * 16 / 9));
+        margin-inline: auto;
         aspect-ratio: 16/9;
         background: #000;
         overflow: hidden;
@@ -473,8 +536,8 @@
       }
       .corp-logo {
         position: absolute;
-        right: 14px;
-        bottom: 12px;
+        right: 12px;
+        bottom: 64px;
         z-index: 5;
         width: 150px;
         height: auto;
@@ -501,13 +564,47 @@
         opacity: 1;
         transform: none;
       }
+      @media (max-height: 520px) {
+        .corp-logo {
+          width: 58px;
+          opacity: 0.7;
+          bottom: 54px;
+          right: 10px;
+        }
+        .brand-top {
+          top: 8px;
+          gap: 5px;
+          padding: 3px 9px 3px 5px;
+        }
+        .brand-top span {
+          font-size: 8.5px;
+          letter-spacing: 0.08em;
+        }
+        .brand-top img {
+          width: 18px;
+          height: 18px;
+        }
+        .stage-note .pill:last-child {
+          display: none;
+        }
+        .brand-bug img {
+          max-width: 62px;
+          max-height: 82px;
+        }
+        .fs-btn {
+          width: 40px;
+          height: 40px;
+          right: 8px;
+          bottom: 8px;
+        }
+      }
       @media (max-width: 760px) {
         .head {
           gap: 8px;
           padding: 7px 0;
         }
         .logo {
-          width: 92px;
+          width: 66px;
         }
         .brand {
           display: none;
@@ -545,18 +642,28 @@
           white-space: nowrap;
         }
         .brand-top span {
-          font-size: 8.5px;
+          font-size: 7.5px;
           letter-spacing: 0.07em;
         }
         .brand-top img {
-          width: 20px;
-          height: 20px;
+          width: 16px;
+          height: 16px;
         }
         .corp-logo {
-          width: 84px;
-          opacity: 0.78;
-          bottom: 8px;
+          width: 54px;
+          opacity: 0.7;
+          bottom: 50px;
           right: 8px;
+        }
+        .fs-btn {
+          right: 6px;
+          bottom: 6px;
+          width: 40px;
+          height: 40px;
+        }
+        .fs-btn svg {
+          width: 22px;
+          height: 22px;
         }
         .stage-note {
           left: 8px;
@@ -573,6 +680,10 @@
           left: 8px;
           bottom: 8px;
           font-size: 12px;
+        }
+        .brand-bug img {
+          max-width: 62px;
+          max-height: 82px;
         }
       }
       .sound-big {
@@ -679,66 +790,6 @@
         color: var(--red);
       }
 
-      .schedule {
-        padding: 10px 0 0;
-      }
-      .schedule h2 {
-        font-size: 13px;
-        text-transform: uppercase;
-        letter-spacing: 0.14em;
-        color: var(--muted);
-        margin: 0 0 10px;
-        font-weight: 600;
-      }
-      .rail {
-        display: grid;
-        grid-auto-flow: column;
-        grid-auto-columns: minmax(220px, 260px);
-        gap: 10px;
-        overflow-x: auto;
-        padding-bottom: 8px;
-        scrollbar-width: thin;
-      }
-      .card {
-        background: #141414;
-        border-bottom: 2px solid var(--red);
-        display: flex;
-        flex-direction: column;
-        min-height: 100%;
-      }
-      .card img {
-        width: 100%;
-        aspect-ratio: 16/10;
-        object-fit: cover;
-      }
-      .card .body {
-        padding: 9px 10px 11px;
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-        flex: 1;
-      }
-      .card h3 {
-        font-size: 14px;
-        line-height: 1.25;
-        margin: 0;
-        font-weight: 700;
-      }
-      .card:hover h3 {
-        color: #ffd9da;
-      }
-      .card .cat {
-        font-size: 9px;
-        color: var(--red);
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        font-weight: 700;
-      }
-      .card time {
-        margin-top: auto;
-        font-size: 10px;
-        color: var(--muted);
-      }
       .disclaimer {
         font-size: 11px;
         color: #777;
@@ -752,7 +803,6 @@
         text-underline-offset: 2px;
       }
       body.hide-ui .controls,
-      body.hide-ui .schedule,
       body.hide-ui .disclaimer {
         display: none;
       }
@@ -821,9 +871,6 @@
             aria-pressed="true"
           >
             🐴 životinje
-          </button>
-          <button class="icon-btn" id="fs" type="button" aria-label="Ceo ekran">
-            ⛶
           </button>
           <button class="icon-btn" id="hide" type="button" aria-pressed="false">
             <span aria-hidden="true">▣</span><span class="lbl">sakrij</span>
@@ -917,6 +964,20 @@
             src="/assets/design/skalper-mark.png"
             alt="Svetozar Skalper Corporation"
           />
+          <button
+            class="fs-btn"
+            id="fs"
+            type="button"
+            aria-label="Ceo ekran"
+            title="Ceo ekran (F)"
+          >
+            <svg class="fs-in" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" />
+            </svg>
+            <svg class="fs-out" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" />
+            </svg>
+          </button>
         </div>
       </div>
 

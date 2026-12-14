@@ -931,21 +931,67 @@ async function main() {
   };
   render();
 
-  document.querySelector("#fs").addEventListener("click", () => {
-    const stage = document.querySelector("#stage");
-    if (document.fullscreenElement) {
-      document.exitFullscreen();
-      return;
+  // Fullscreen the whole stage so effects and overlays stay. iPhone has no
+  // element fullscreen, so it falls back to a fixed full-viewport stage.
+  const stage = document.querySelector("#stage");
+  const fsBtn = document.querySelector("#fs");
+  const coarse = matchMedia("(pointer: coarse)").matches;
+  const fsElement = () =>
+    document.fullscreenElement ?? document.webkitFullscreenElement ?? null;
+  const paintFs = () => {
+    const on = fsElement() === stage || stage.classList.contains("pseudo-fs");
+    stage.classList.toggle("is-fs", on);
+    document.documentElement.classList.toggle("fs-lock", on);
+    const label = on ? "Izađi iz celog ekrana" : "Ceo ekran";
+    fsBtn.setAttribute("aria-label", label);
+    fsBtn.title = `${label} (F)`;
+  };
+  const enterFs = async () => {
+    try {
+      if (stage.requestFullscreen) {
+        await stage.requestFullscreen({ navigationUI: "hide" });
+      } else if (stage.webkitRequestFullscreen) {
+        stage.webkitRequestFullscreen();
+      } else {
+        throw new Error("no element fullscreen");
+      }
+      if (coarse) screen.orientation?.lock?.("landscape").catch(() => {});
+    } catch {
+      stage.classList.add("pseudo-fs");
     }
-    // iOS only offers video-element fullscreen; Android/desktop use the stage.
-    if (video.webkitEnterFullscreen) {
-      video.webkitEnterFullscreen();
-    } else if (stage.requestFullscreen) {
-      stage
-        .requestFullscreen()
-        .catch(() => video.requestFullscreen?.().catch(() => {}));
+    paintFs();
+  };
+  const exitFs = () => {
+    if (stage.classList.contains("pseudo-fs")) {
+      stage.classList.remove("pseudo-fs");
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
     } else {
-      video.requestFullscreen?.().catch(() => {});
+      document.webkitExitFullscreen?.();
+    }
+    try {
+      screen.orientation?.unlock?.();
+    } catch {}
+    paintFs();
+  };
+  const toggleFs = () =>
+    stage.classList.contains("is-fs") ? exitFs() : enterFs();
+  fsBtn.addEventListener("click", (event) => {
+    event.stopPropagation();
+    toggleFs();
+  });
+  stage.addEventListener("dblclick", (event) => {
+    if (!event.target.closest("button")) toggleFs();
+  });
+  document.addEventListener("fullscreenchange", paintFs);
+  document.addEventListener("webkitfullscreenchange", paintFs);
+  addEventListener("keydown", (event) => {
+    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey)
+      return;
+    if (event.key === "Escape" && stage.classList.contains("pseudo-fs")) {
+      exitFs();
+    } else if (event.key === "f" || event.key === "F") {
+      toggleFs();
     }
   });
 

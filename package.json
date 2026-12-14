@@ -15,8 +15,7 @@
     "worker:deploy": "npx wrangler deploy -c worker/wrangler.toml"
   },
   "dependencies": {
-    "hls.js": "^1.6.15",
-    "linkedom": "^0.18.5"
+    "hls.js": "^1.6.15"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
