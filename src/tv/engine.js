@@ -322,7 +322,7 @@ const animalEmoji = {
   monkey2: "🐒",
   rooster: "🐓",
 };
-let animalOn = localStorage.getItem("informer-animals") !== "0";
+let animalOn = true;
 // Every load starts with sound; the toggle only affects the current session.
 let soundOn = true;
 let audioCtx = null;
@@ -360,7 +360,7 @@ async function unlockSound() {
         );
       }),
     ).then(() => {
-      nextAnimal = performance.now() + 4000;
+      nextAnimal = performance.now() + 1200;
     });
   }
   await audioCtx.resume();
