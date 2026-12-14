@@ -1,4 +1,5 @@
 name = "informer-stream-proxy"
+account_id = "e35b85d337f22ff3db977c151fcebc50"
 main = "stream-proxy.js"
 compatibility_date = "2026-12-01"
 
