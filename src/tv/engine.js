@@ -424,6 +424,12 @@ function maybeAnimal() {
 window.__playAnimal = playAnimal;
 window.__unlockAudio = unlockSound;
 window.__sounds = () => Object.keys(buffers);
+window.__animalDebug = () => ({
+  animalOn,
+  hasCtx: Boolean(audioCtx),
+  state: audioCtx?.state,
+  next: Math.round(nextAnimal - performance.now()),
+});
 
 const centerOf = (rig, ids) =>
   ids.reduce(
