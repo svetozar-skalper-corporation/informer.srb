@@ -404,7 +404,6 @@ function playAnimal(name) {
 function maybeAnimal() {
   const now = performance.now();
   if (!animalOn || !audioCtx || now < nextAnimal) return;
-  if (!rigs.some((rig) => rig.active && rig.talk > 0.12)) return;
   const roll = Math.random();
   const name =
     roll < 0.25
