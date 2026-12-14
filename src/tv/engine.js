@@ -778,8 +778,18 @@ async function main() {
       .map(({ landmarks, shapes }) => {
         const left = landmarks[33];
         const right = landmarks[263];
+        // Blendshapes are unavailable on tile passes; estimate openness from lips.
+        const upper = landmarks[13];
+        const lower = landmarks[14];
+        const mouth = Math.hypot(
+          landmarks[61].x - landmarks[291].x,
+          landmarks[61].y - landmarks[291].y,
+        );
+        const open =
+          Math.hypot(upper.x - lower.x, upper.y - lower.y) /
+          Math.max(0.001, mouth);
         const jaw = fromTiles
-          ? 0
+          ? Math.min(1, open * 3)
           : (shapes?.find((c) => c.categoryName === "jawOpen")?.score ?? 0);
         return {
           landmarks,
