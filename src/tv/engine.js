@@ -288,24 +288,6 @@ document.querySelector("#wire")?.addEventListener("click", (e) => {
 });
 
 const animalEl = document.querySelector("#animal");
-const brandBug = document.querySelector("#brand-bug");
-const brandImg = document.querySelector("#brand-img");
-const brandFaces = [
-  "/assets/design/skalper-mark.png",
-  "/assets/design/asim.png",
-  "/assets/design/asame.png",
-];
-let brandIndex = 0;
-let lastBrand = performance.now() - (10 * 60 * 1000 - 12000);
-
-function maybeBrand() {
-  if (performance.now() - lastBrand < 10 * 60 * 1000) return;
-  lastBrand = performance.now();
-  brandIndex = (brandIndex + 1) % brandFaces.length;
-  brandImg.src = brandFaces[brandIndex];
-  brandBug.classList.add("on");
-  setTimeout(() => brandBug.classList.remove("on"), 4600);
-}
 const animalNames = {
   horse: "konj",
   horse2: "konj",
@@ -956,7 +938,6 @@ async function main() {
       fpsTime = now;
       statusEl.textContent = `${active ? `${active} lica` : "nema lica"} · ${fps} fps · detekcija ${Math.round(lastMs)} ms${lastDebug && !active ? ` · ${lastDebug}` : ""}`;
       maybeAnimal();
-      maybeBrand();
       statusEl.classList.toggle("err", !active);
     }
     requestAnimationFrame(render);

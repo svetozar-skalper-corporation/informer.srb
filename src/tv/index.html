@@ -326,185 +326,7 @@
       .sound-hint[hidden] {
         display: none;
       }
-      .brand-top {
-        position: absolute;
-        left: 50%;
-        top: 12px;
-        z-index: 6;
-        display: flex;
-        align-items: center;
-        gap: 7px;
-        transform: translateX(-50%);
-        padding: 8px 18px 8px 10px;
-        background: #000c;
-        border: 1px solid #9fe9ff66;
-        border-radius: 99px;
-        pointer-events: none;
-        box-shadow:
-          0 0 18px #36d7ff33,
-          inset 0 0 12px #b04dff22;
-        animation: brand-in 6s ease-in-out infinite;
-      }
-      .spark {
-        position: absolute;
-        font-style: normal;
-        font-size: 14px;
-        color: #9fe9ff;
-        text-shadow: 0 0 8px currentColor;
-        animation: sparkle 2.1s ease-in-out infinite;
-      }
-      .spark.s1 {
-        left: 8px;
-        top: -7px;
-      }
-      .spark.s2 {
-        right: -5px;
-        top: 5px;
-        color: #ff8fe6;
-        animation-delay: 0.7s;
-      }
-      .spark.s3 {
-        left: 46%;
-        bottom: -8px;
-        color: #fff;
-        animation-delay: 1.3s;
-      }
-      @keyframes sparkle {
-        0%,
-        100% {
-          opacity: 0;
-          transform: scale(0.4) rotate(0deg);
-        }
-        50% {
-          opacity: 1;
-          transform: scale(1) rotate(90deg);
-        }
-      }
-      .brand-top img {
-        width: 30px;
-        height: 30px;
-        object-fit: contain;
-      }
-      .brand-top span {
-        font-size: 12px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.14em;
-        background: linear-gradient(90deg, #c9f7ff, #ffb3f0, #ffffff, #c9f7ff);
-        background-size: 300% 100%;
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-        filter: drop-shadow(0 0 6px #36d7ffaa);
-        animation: brand-shimmer 4s linear infinite;
-      }
-      @keyframes brand-shimmer {
-        to {
-          background-position: 300% 0;
-        }
-      }
-      @keyframes brand-in {
-        0%,
-        100% {
-          opacity: 0.62;
-        }
-        50% {
-          opacity: 0.95;
-        }
-      }
-      .brand-bug {
-        position: absolute;
-        right: 16px;
-        top: 40%;
-        z-index: 5;
-        width: max-content;
-        opacity: 0;
-        transform: translate(18px, -8px) rotate(4deg) scale(0.9);
-        transition:
-          opacity 0.4s ease,
-          transform 0.55s cubic-bezier(0.2, 0.9, 0.2, 1.2);
-        pointer-events: none;
-        filter: drop-shadow(0 3px 12px #000b);
-      }
-      .brand-bug img {
-        width: auto;
-        height: auto;
-        max-width: 132px;
-        max-height: 156px;
-        display: block;
-      }
-      .brand-bug.on {
-        opacity: 0.94;
-        transform: none;
-        animation: brand-wobble 1.4s ease-in-out infinite;
-      }
-      @keyframes brand-wobble {
-        0%,
-        100% {
-          transform: rotate(-2deg);
-        }
-        50% {
-          transform: rotate(2deg);
-        }
-      }
       @media (prefers-reduced-motion: reduce) {
-        .brand-top {
-          position: absolute;
-          left: 50%;
-          top: 12px;
-          z-index: 5;
-          display: flex;
-          align-items: center;
-          gap: 7px;
-          transform: translateX(-50%);
-          padding: 8px 18px 8px 10px;
-          background: #000a;
-          border: 1px solid #ffffff24;
-          border-radius: 99px;
-          pointer-events: none;
-          animation: brand-in 6s ease-in-out infinite;
-        }
-        .brand-top img {
-          width: 24px;
-          height: 24px;
-          object-fit: contain;
-        }
-        .brand-top span {
-          font-size: 10px;
-          font-weight: 700;
-          text-transform: uppercase;
-          letter-spacing: 0.14em;
-          background: linear-gradient(
-            90deg,
-            #9fe9ff,
-            #e0a6ff,
-            #ffd0a0,
-            #9fe9ff
-          );
-          background-size: 300% 100%;
-          -webkit-background-clip: text;
-          background-clip: text;
-          color: transparent;
-          animation: brand-shimmer 4s linear infinite;
-        }
-        @keyframes brand-shimmer {
-          to {
-            background-position: 300% 0;
-          }
-        }
-        @keyframes brand-in {
-          0%,
-          100% {
-            opacity: 0.62;
-          }
-          50% {
-            opacity: 0.95;
-          }
-        }
-        .brand-bug {
-          transition: opacity 0.2s;
-          transform: none;
-        }
       }
       .corp-logo {
         position: absolute;
@@ -543,25 +365,8 @@
           bottom: 54px;
           right: 10px;
         }
-        .brand-top {
-          top: 8px;
-          gap: 5px;
-          padding: 3px 9px 3px 5px;
-        }
-        .brand-top span {
-          font-size: 8.5px;
-          letter-spacing: 0.08em;
-        }
-        .brand-top img {
-          width: 18px;
-          height: 18px;
-        }
         .stage-note .pill:last-child {
           display: none;
-        }
-        .brand-bug img {
-          max-width: 62px;
-          max-height: 82px;
         }
         .fs-btn {
           width: 40px;
@@ -602,25 +407,6 @@
         .modebar .status {
           display: none;
         }
-        .brand-top {
-          top: 36px;
-          left: 8px;
-          transform: none;
-          gap: 4px;
-          padding: 2px 7px 2px 4px;
-          opacity: 0.78;
-        }
-        .brand-top span {
-          white-space: nowrap;
-        }
-        .brand-top span {
-          font-size: 7.5px;
-          letter-spacing: 0.07em;
-        }
-        .brand-top img {
-          width: 16px;
-          height: 16px;
-        }
         .corp-logo {
           width: 54px;
           opacity: 0.7;
@@ -644,7 +430,13 @@
         .stage-note .pill:last-child {
           display: none;
         }
-        .sound-big {
+        .animal {
+          left: 8px;
+          bottom: 8px;
+          font-size: 12px;
+        }
+      }
+      .sound-big {
         position: absolute;
         inset: 0;
         z-index: 7;
@@ -899,19 +691,9 @@
             data-src="/stream/playlist.m3u8"
           ></video>
           <canvas id="view"></canvas>
-          <div class="brand-top" aria-hidden="true">
-            <img src="/assets/design/skalper-mark.png" alt="" />
-            <span>Svetozar Skalper Corporation</span>
-            <i class="spark s1">✦</i>
-            <i class="spark s2">✦</i>
-            <i class="spark s3">✦</i>
-          </div>
           <div class="stage-note">
             <span class="pill live">uživo</span>
             <span class="pill">bez reklama</span>
-          </div>
-          <div class="brand-bug" id="brand-bug" aria-hidden="true">
-            <img id="brand-img" src="/assets/design/skalper-mark.png" alt="" />
           </div>
           <div class="animal" id="animal" aria-live="polite"></div>
           <img
