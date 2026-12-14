@@ -931,6 +931,12 @@ async function main() {
   };
   render();
 
+  document.querySelector("#fs").addEventListener("click", () => {
+    const stage = document.querySelector("#stage");
+    if (document.fullscreenElement) document.exitFullscreen();
+    else stage.requestFullscreen?.();
+  });
+
   const hideBtn = document.querySelector("#hide");
   hideBtn.addEventListener("click", () => {
     const hidden = document.body.classList.toggle("hide-ui");

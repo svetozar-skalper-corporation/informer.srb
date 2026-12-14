@@ -487,18 +487,78 @@
         opacity: 1;
         transform: none;
       }
-      @media (max-width: 700px) {
+      @media (max-width: 760px) {
+        .head {
+          gap: 8px;
+          padding: 7px 0;
+        }
+        .logo {
+          width: 92px;
+        }
+        .brand {
+          display: none;
+        }
+        .head-actions {
+          gap: 4px;
+        }
+        .icon-btn {
+          min-height: 34px;
+          padding: 0 9px;
+        }
+        .icon-btn .lbl {
+          display: none;
+        }
+        .modebar-inner {
+          gap: 5px;
+          padding: 6px 0;
+        }
+        .mode {
+          padding: 7px 10px;
+          font-size: 12px;
+        }
+        .modebar .status {
+          display: none;
+        }
+        .brand-top {
+          top: 36px;
+          left: 8px;
+          transform: none;
+          gap: 4px;
+          padding: 2px 7px 2px 4px;
+          opacity: 0.78;
+        }
         .brand-top span {
-          font-size: 8px;
-          letter-spacing: 0.08em;
+          white-space: nowrap;
+        }
+        .brand-top span {
+          font-size: 8.5px;
+          letter-spacing: 0.07em;
         }
         .brand-top img {
-          width: 18px;
-          height: 18px;
+          width: 20px;
+          height: 20px;
         }
         .corp-logo {
-          width: 128px;
-          opacity: 0.85;
+          width: 84px;
+          opacity: 0.78;
+          bottom: 8px;
+          right: 8px;
+        }
+        .stage-note {
+          left: 8px;
+          top: 8px;
+        }
+        .stage-note .pill:last-child {
+          display: none;
+        }
+        .sound-veil span {
+          font-size: 11px;
+          padding: 9px 12px;
+        }
+        .animal {
+          left: 8px;
+          bottom: 8px;
+          font-size: 12px;
         }
       }
       .sound-big {
@@ -574,6 +634,8 @@
         align-self: center;
       }
       .mode {
+        white-space: nowrap;
+        flex: 0 0 auto;
         background: #141414;
         border: 1px solid #333;
         color: #dcd6cf;
@@ -746,8 +808,11 @@
           >
             🐴 životinje
           </button>
+          <button class="icon-btn" id="fs" type="button" aria-label="Ceo ekran">
+            ⛶
+          </button>
           <button class="icon-btn" id="hide" type="button" aria-pressed="false">
-            sakrij
+            <span aria-hidden="true">▣</span><span class="lbl">sakrij</span>
           </button>
         </div>
       </div>
@@ -841,7 +906,7 @@
         </div>
       </div>
 
-      <section class="container schedule" id="schedule" hidden>
+      <section class="container schedule" id="schedule">
         <h2>Sa Informer TV</h2>
         <div class="rail"><!--SCHEDULE--></div>
       </section>
