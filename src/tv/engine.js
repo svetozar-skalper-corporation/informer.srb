@@ -921,6 +921,8 @@ async function main() {
   detect();
 
   const render = () => {
+    // Schedule first so one bad frame can never freeze the picture.
+    requestAnimationFrame(render);
     syncSize();
     for (const rig of rigs) {
       if (rig.active && warpOn) warpRig(rig, performance.now() / 1000);
@@ -940,7 +942,6 @@ async function main() {
       maybeAnimal();
       statusEl.classList.toggle("err", !active);
     }
-    requestAnimationFrame(render);
   };
   render();
 

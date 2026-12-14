@@ -1,5 +1,6 @@
 #!/usr/bin/env tsx
 import { copyFile, cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import path from "node:path";
 const OUT = "public";
 
@@ -11,8 +12,14 @@ await mkdir(path.join(OUT, "tv"), { recursive: true });
 
 const now = new Date();
 
+// Version the script URL so a cached engine.js never pairs with newer HTML.
+const engine = await readFile("src/tv/engine.js");
+const version = createHash("sha256").update(engine).digest("hex").slice(0, 10);
 const template = await readFile("src/tv/index.html", "utf8");
-await writeFile(path.join(OUT, "index.html"), template);
+await writeFile(
+  path.join(OUT, "index.html"),
+  template.replace('src="/engine.js"', `src="/engine.js?v=${version}"`),
+);
 
 await cp("src/tv/sounds", path.join(OUT, "sounds"), { recursive: true });
 await cp("src/design", path.join(OUT, "assets/design"), { recursive: true });
@@ -43,6 +50,7 @@ await writeFile(
       ok: true,
       builtAt: now.toISOString(),
       stream: "/stream/playlist.m3u8",
+      engine: version,
     },
     null,
     2,
@@ -51,7 +59,7 @@ await writeFile(
 
 const built = await readFile(path.join(OUT, "index.html"), "utf8");
 if (
-  !built.includes("/engine.js") ||
+  !built.includes(`/engine.js?v=${version}`) ||
   /class="schedule"|Sa Informer TV|news-item/.test(built)
 ) {
   throw new Error("build smoke test failed");
