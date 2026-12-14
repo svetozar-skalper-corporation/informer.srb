@@ -255,17 +255,55 @@
         position: absolute;
         left: 50%;
         top: 12px;
-        z-index: 5;
+        z-index: 6;
         display: flex;
         align-items: center;
         gap: 7px;
         transform: translateX(-50%);
         padding: 4px 10px 4px 6px;
-        background: #000a;
-        border: 1px solid #ffffff24;
+        background: #000c;
+        border: 1px solid #9fe9ff66;
         border-radius: 99px;
         pointer-events: none;
+        box-shadow:
+          0 0 18px #36d7ff33,
+          inset 0 0 12px #b04dff22;
         animation: brand-in 6s ease-in-out infinite;
+      }
+      .spark {
+        position: absolute;
+        font-style: normal;
+        font-size: 10px;
+        color: #9fe9ff;
+        text-shadow: 0 0 8px currentColor;
+        animation: sparkle 2.1s ease-in-out infinite;
+      }
+      .spark.s1 {
+        left: 8px;
+        top: -7px;
+      }
+      .spark.s2 {
+        right: -5px;
+        top: 5px;
+        color: #ff8fe6;
+        animation-delay: 0.7s;
+      }
+      .spark.s3 {
+        left: 46%;
+        bottom: -8px;
+        color: #fff;
+        animation-delay: 1.3s;
+      }
+      @keyframes sparkle {
+        0%,
+        100% {
+          opacity: 0;
+          transform: scale(0.4) rotate(0deg);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1) rotate(90deg);
+        }
       }
       .brand-top img {
         width: 24px;
@@ -277,11 +315,12 @@
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.14em;
-        background: linear-gradient(90deg, #9fe9ff, #e0a6ff, #ffd0a0, #9fe9ff);
+        background: linear-gradient(90deg, #c9f7ff, #ffb3f0, #ffffff, #c9f7ff);
         background-size: 300% 100%;
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
+        filter: drop-shadow(0 0 6px #36d7ffaa);
         animation: brand-shimmer 4s linear infinite;
       }
       @keyframes brand-shimmer {
@@ -464,6 +503,29 @@
         display: none;
       }
 
+      .modebar {
+        border-top: 1px solid #ffffff10;
+        background: #0d0d0d;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .modebar::-webkit-scrollbar {
+        display: none;
+      }
+      .modebar-inner {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 7px 0;
+        min-width: max-content;
+      }
+      .modebar .modes {
+        flex-wrap: nowrap;
+      }
+      .modebar .status {
+        margin-left: auto;
+        white-space: nowrap;
+      }
       .controls {
         display: flex;
         flex-wrap: wrap;
@@ -663,6 +725,55 @@
           </button>
         </div>
       </div>
+      <div class="modebar">
+        <div class="container modebar-inner">
+          <div class="modes" role="group" aria-label="Efekat lica">
+            <span class="modes-label">efekat</span>
+            <button
+              class="mode on"
+              type="button"
+              data-mode="none"
+              aria-pressed="true"
+            >
+              bez efekata
+            </button>
+            <button
+              class="mode"
+              type="button"
+              data-mode="crtac"
+              aria-pressed="false"
+            >
+              crtać
+            </button>
+            <button
+              class="mode"
+              type="button"
+              data-mode="zaba"
+              aria-pressed="false"
+            >
+              žaba
+            </button>
+            <button
+              class="mode"
+              type="button"
+              data-mode="krompir"
+              aria-pressed="false"
+            >
+              krompir
+            </button>
+            <button
+              class="mode"
+              type="button"
+              data-mode="van"
+              aria-pressed="false"
+            >
+              vanzemaljac
+            </button>
+          </div>
+          <div class="spacer"></div>
+          <p class="status" id="status">priprema…</p>
+        </div>
+      </div>
     </header>
 
     <main id="main">
@@ -678,6 +789,13 @@
             data-src="/stream/playlist.m3u8"
           ></video>
           <canvas id="view"></canvas>
+          <div class="brand-top" aria-hidden="true">
+            <img src="/assets/design/skalper-mark.png" alt="" />
+            <span>Svetozar Skalper Corporation</span>
+            <i class="spark s1">✦</i>
+            <i class="spark s2">✦</i>
+            <i class="spark s3">✦</i>
+          </div>
           <div class="stage-note">
             <span class="pill live">uživo</span>
             <span class="pill">bez reklama</span>
@@ -695,54 +813,6 @@
             alt="Svetozar Skalper Corporation"
           />
         </div>
-      </div>
-
-      <div class="container controls">
-        <div class="modes" role="group" aria-label="Efekat lica">
-          <span class="modes-label">efekat</span>
-          <button
-            class="mode on"
-            type="button"
-            data-mode="none"
-            aria-pressed="true"
-          >
-            bez efekata
-          </button>
-          <button
-            class="mode"
-            type="button"
-            data-mode="crtac"
-            aria-pressed="false"
-          >
-            crtać
-          </button>
-          <button
-            class="mode"
-            type="button"
-            data-mode="zaba"
-            aria-pressed="false"
-          >
-            žaba
-          </button>
-          <button
-            class="mode"
-            type="button"
-            data-mode="krompir"
-            aria-pressed="false"
-          >
-            krompir
-          </button>
-          <button
-            class="mode"
-            type="button"
-            data-mode="van"
-            aria-pressed="false"
-          >
-            vanzemaljac
-          </button>
-        </div>
-        <div class="spacer"></div>
-        <p class="status" id="status">priprema…</p>
       </div>
 
       <section class="container schedule" id="schedule" hidden>
