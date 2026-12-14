@@ -6,6 +6,8 @@
 
 **Информер ТВ · ремикс · клуб Светозар Скалпер**
 
+### ▶ [информер.срб](https://информер.срб)
+
 [![Клуб](https://img.shields.io/badge/%D0%BA%D0%BB%D1%83%D0%B1-Sci--Fi%20VIP-e6272a?style=for-the-badge)](https://github.com/svetozar-skalper-corporation)
 [![Стрим](https://img.shields.io/badge/%D1%81%D1%82%D1%80%D0%B8%D0%BC-%D1%83%D0%B6%D0%B8%D0%B2%D0%BE-0b0b0b?style=for-the-badge)](#)
 
