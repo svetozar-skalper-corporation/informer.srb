@@ -37,7 +37,9 @@ async function proxyStream(
       "user-agent": UA,
       referer: "https://informer.rs/tv/live-tv",
       origin: "https://informer.rs",
-      accept: upstream.endsWith(".m3u8") ? "application/vnd.apple.mpegurl,*/*" : "*/*",
+      accept: upstream.endsWith(".m3u8")
+        ? "application/vnd.apple.mpegurl,*/*"
+        : "*/*",
     },
   });
   if (!upstreamRes.ok) {
@@ -46,7 +48,8 @@ async function proxyStream(
     return;
   }
   res.writeHead(200, {
-    "content-type": upstreamRes.headers.get("content-type") ?? "application/octet-stream",
+    "content-type":
+      upstreamRes.headers.get("content-type") ?? "application/octet-stream",
     "cache-control": "no-store",
   });
   res.end(Buffer.from(await upstreamRes.arrayBuffer()));
@@ -63,7 +66,8 @@ createServer(async (req, res) => {
     if (!file.startsWith(root)) throw new Error("traversal");
     if ((await stat(file).catch(() => null))?.isDirectory())
       file = path.join(file, "index.html");
-    if (!(await stat(file).catch(() => null))) file = path.join(root, "404.html");
+    if (!(await stat(file).catch(() => null)))
+      file = path.join(root, "404.html");
     const body = await readFile(file);
     res.writeHead(200, {
       "content-type": types[path.extname(file)] ?? "application/octet-stream",

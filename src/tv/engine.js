@@ -933,8 +933,20 @@ async function main() {
 
   document.querySelector("#fs").addEventListener("click", () => {
     const stage = document.querySelector("#stage");
-    if (document.fullscreenElement) document.exitFullscreen();
-    else stage.requestFullscreen?.();
+    if (document.fullscreenElement) {
+      document.exitFullscreen();
+      return;
+    }
+    // iOS only offers video-element fullscreen; Android/desktop use the stage.
+    if (video.webkitEnterFullscreen) {
+      video.webkitEnterFullscreen();
+    } else if (stage.requestFullscreen) {
+      stage
+        .requestFullscreen()
+        .catch(() => video.requestFullscreen?.().catch(() => {}));
+    } else {
+      video.requestFullscreen?.().catch(() => {});
+    }
   });
 
   const hideBtn = document.querySelector("#hide");

@@ -47,7 +47,10 @@ await writeFile(
   '<!doctype html><meta charset="utf-8"><title>TV</title><meta http-equiv="refresh" content="0;url=/"><link rel="canonical" href="/">',
 );
 
-await copyFile("node_modules/hls.js/dist/hls.min.mjs", path.join(OUT, "assets/vendor/hls.mjs"));
+await copyFile(
+  "node_modules/hls.js/dist/hls.min.mjs",
+  path.join(OUT, "assets/vendor/hls.mjs"),
+);
 await cp("src/vendor", path.join(OUT, "vendor"), { recursive: true });
 await cp("src/models", path.join(OUT, "models"), { recursive: true });
 
